@@ -3,127 +3,150 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Arsène Adjevi - Research Engineer</title>
-    <meta name="description" content="Arsène Adjevi: AI research engineer working on Edge AI, explainable reinforcement learning for medical devices, and quantum-inspired algorithms.">
+    <title>Arsène Adjevi, PhD student in quantum-inspired optimization</title>
+    <meta name="description" content="Arsène Adjevi: PhD student working on quantum-inspired evolutionary algorithms for scheduling and routing, and AI research engineer in explainable reinforcement learning for medical devices.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-    <div class="container">
-        <!-- Header -->
-        <header>
-            <div class="header-content">
-                <img src="imgs/profile.jpeg" alt="Arsène Adjevi" class="profile-img-small">
-                <div class="header-text">
-                    <h1>Arsène Adjevi</h1>
-                    <p class="subtitle">Artificial Intelligence Research Engineer</p>
+    <a class="skip" href="#main">Skip to content</a>
+
+    <header class="site-header">
+        <div class="wrap header-row">
+            <a class="site-name" href="./">Arsène Adjevi</a>
+            <nav aria-label="Main">
+                <a href="#research">Research</a>
+                <a href="#publications">Publications</a>
+                <a href="blog/">Blog</a>
+                <a href="resume.pdf">CV</a>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main" class="wrap">
+        <section class="hero" aria-labelledby="name">
+            <div class="hero-id">
+                <img src="imgs/profile.jpeg" alt="Portrait of Arsène Adjevi" class="portrait" width="120" height="160">
+                <div>
+                    <h1 id="name">Arsène Adjevi</h1>
+                    <p class="role">PhD student in quantum-inspired optimization, and AI research engineer</p>
                 </div>
             </div>
-            <nav>
-                <a href="#about">About</a>
-                <a href="#publications">Publications</a>
-                <a href="#experience">Experience</a>
-                <a href="#blog">Blog</a>
-                <a href="resume.pdf" target="_blank">CV</a>
-            </nav>
-        </header>
 
-        <!-- Main Content -->
-        <main>
-            <!-- About Section -->
-            <section id="about" class="about-section">
-                <p class="intro">
-                    Hi, I'm Arsène, a Research Engineer with a strong background in Artificial Intelligence and Embedded Systems. 
-                    I'm currently pursuing an Erasmus Mundus Joint Master in Biomedical Engineering (EMMBIOME), focusing on 
-                    <strong>Edge AI</strong>, <strong>Intelligent Medical Devices</strong>, and <strong>Embedded Systems</strong>.
+            <p class="statement">
+                I design quantum-inspired evolutionary algorithms for scheduling and routing problems,
+                such as deciding which caregiver visits which patient, and in what order.
+            </p>
+
+            <figure class="qubits">
+                <svg id="qubit-strip" viewBox="0 0 640 96" role="img" aria-label="Sixteen qubits turning from equal superposition to a bit string"></svg>
+                <figcaption>
+                    <p>
+                        A Q-bit string, the chromosome of a quantum-inspired evolutionary algorithm.
+                        Each needle is a qubit (cos&nbsp;θ,&nbsp;sin&nbsp;θ). It starts in equal superposition,
+                        the rotation gate turns it towards a good solution, and observation reads it as a bit.
+                    </p>
+                    <button type="button" id="observe">Observe again</button>
+                </figcaption>
+            </figure>
+        </section>
+
+        <section id="about" class="row">
+            <h2>About</h2>
+            <div class="prose">
+                <p>
+                    I'm a PhD student <!-- TODO: university and lab, e.g. "at X University (Y Lab)" -->
+                    working on quantum-inspired evolutionary algorithms for home health care scheduling.
+                    I combine evolutionary search with routing heuristics and compare it against exact
+                    mixed-integer models solved with CPLEX.
                 </p>
-                
-                <p class="intro">
-                    I work at <strong>WORK3 Technology (MedixBot Ltd.)</strong> where I develop intelligent embedded medical devices 
-                    for continuous glucose monitoring, integrating ML models into resource-constrained, real-time embedded systems. 
-                    Previously, I worked as a Machine Learning Engineer at <strong>GoTogetherAI</strong>, where I architected the first version 
-                    of the GoTogetherAI API.
+                <p>
+                    I'm also an R&amp;D engineer at WORK3 Technology (MedixBot Ltd.), where I build
+                    embedded medical devices for continuous glucose monitoring and fit machine-learning models into
+                    real-time, resource-constrained hardware. Before that I was a machine learning engineer at
+                    GoTogetherAI, where I designed the first version of its API.
+                </p>
+                <p>
+                    I'm happy to hear about research collaborations on quantum-inspired optimization,
+                    scheduling and routing.
+                </p>
+                <ul class="links">
+                    <li><a href="mailto:adjeviananarsene@gmail.com">adjeviananarsene@gmail.com</a></li>
+                    <li><a href="https://github.com/cybdry">GitHub</a></li>
+                    <li><a href="https://www.researchgate.net/profile/Arsene-Adjevi-2">ResearchGate</a></li>
+                    <li><a href="https://www.linkedin.com/in/arsene-adjevi-396490221/">LinkedIn</a></li>
+                    <!-- TODO: Google Scholar and ORCID links -->
+                </ul>
+            </div>
+        </section>
+
+        <section id="research" class="row">
+            <h2>Research</h2>
+            <div class="prose">
+                <h3>Quantum-inspired evolutionary algorithms</h3>
+                <p>
+                    Q-bit representations, rotation gates and observation, run on classical hardware.
+                    I study when these ideas help an evolutionary search, and when a plain genetic algorithm
+                    does just as well.
+                </p>
+                <h3>Home health care scheduling and routing</h3>
+                <p>
+                    Bi-level models: the upper level assigns patient visits to caregivers, the lower level
+                    orders each caregiver's tour. Exact MILP models give the reference solutions.
+                </p>
+                <h3>Explainable AI for medical devices</h3>
+                <p>
+                    Reinforcement learning and Shapley-value explanations for continuous glucose monitoring,
+                    running on embedded hardware.
+                </p>
+            </div>
+        </section>
+
+        <section id="publications" class="row">
+            <h2>Publications</h2>
+            <div class="pubs">
+                <p class="pubs-note">
+                    Journal quartiles are from Clarivate's Journal Citation Reports (best category).
+                    <a href="https://www.researchgate.net/profile/Arsene-Adjevi-2">All papers on ResearchGate</a>.
                 </p>
 
-                <p class="intro">
-                    My research interests lie in <strong>Deep Reinforcement Learning</strong>, <strong>High Performance Computing</strong>,
-                    and <strong>Explainable AI</strong> for safety-critical systems. Lately I've also been exploring
-                    <strong>Quantum Computing</strong> and <strong>quantum-inspired algorithms</strong>: classical methods that borrow
-                    ideas from quantum mechanics and run on today's hardware. I write about it on my <a href="blog/">blog</a>.
-                </p>
+                <h3 class="year">2026</h3>
+                <article class="pub">
+                    <!-- TODO: add the paper link (DOI), the full author list and the BibTeX -->
+                    <p class="pub-title">Explainable Reinforcement Learning for Glucose Monitoring Based on Shapley Value Analysis</p>
+                    <p class="pub-authors"><strong>A. Adjevi</strong>, et al.</p>
+                    <p class="pub-venue"><em>Computer Methods and Programs in Biomedicine</em> <span class="q" title="Journal Citation Reports quartile">Q1</span></p>
+                </article>
 
-                <p class="intro">
-                    I'm open to <strong>PhD positions</strong> and <strong>Research Engineer</strong> roles where these topics meet.
-                </p>
+                <h3 class="year">2025</h3>
+                <article class="pub">
+                    <p class="pub-title">
+                        <a href="https://www.researchgate.net/publication/394809286_Comparative_Evaluation_of_Machine_Learning_and_Deep_Learning_Models_for_Blood_Glucose_Prediction_on_the_OhioT1DM_Dataset">Comparative Evaluation of Machine Learning and Deep Learning Models for Blood Glucose Prediction on the OhioT1DM Dataset</a>
+                    </p>
+                    <p class="pub-authors"><strong>A. Adjevi</strong>, D.O. Jaccowang, R.N. Adeleye, D.A. Opeyemi, S. Uzun, M.Z. Yıldız, A. Lazım, R.P. Mwita</p>
+                    <p class="pub-venue">Preprint</p>
+                    <details class="bib">
+                        <summary>BibTeX</summary>
+<pre>@article{adjevi2025comparative,
+  title={Comparative Evaluation of Machine Learning and Deep Learning Models for Blood Glucose Prediction on the OhioT1DM Dataset},
+  author={Adjevi, Ars{\`e}ne and Jaccowang, Donaldo Omondi and Adeleye, Raheem Nasirudeen and Opeyemi, Diyaolu Abdulmalik and Uzun, S{\"u}leyman and Y{\i}ld{\i}z, Mustafa Zahid and Laz{\i}m, Ali and Mwita, Rhobi Peter},
+  year={2025}
+}</pre>
+                    </details>
+                </article>
 
-                <!-- <p class="intro"> -->
-                <!--     Beyond research and development, I'm passionate about creating both software and hardware solutions.  -->
-                <!--     I used to play soccer and I'm planning to start playing basketball soon to stay active. -->
-                <!-- </p> -->
-
-                <p class="contact">
-                    Contact: <a href="mailto:adjeviananarsene@gmail.com">adjeviananarsene@gmail.com</a>
-                </p>
-
-                <div class="social-links">
-                    <a href="https://github.com/cybdry" target="_blank" title="GitHub">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
-                    </a>
-                    <a href="https://www.linkedin.com/in/arsene-adjevi-396490221/" target="_blank" title="LinkedIn">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="currentColor"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
-                    </a>
-                    <a href="https://www.researchgate.net/profile/Arsene-Adjevi-2" target="_blank" title="ResearchGate">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="currentColor"><path d="M19.586 0c-.818 0-1.508.19-2.073.565-.563.377-.97.936-1.213 1.68a3.193 3.193 0 0 0-.112.437 8.365 8.365 0 0 0-.078.53 9 9 0 0 0-.05.727c-.01.282-.013.621-.013 1.016a31.121 31.121 0 0 0 .014 1.017 9 9 0 0 0 .05.727 7.946 7.946 0 0 0 .077.53c.025.153.063.299.111.437.243.744.65 1.303 1.214 1.68.565.376 1.256.564 2.074.564.8 0 1.49-.188 2.073-.565.58-.376.988-.936 1.213-1.68.048-.138.086-.284.112-.437a8.365 8.365 0 0 0 .077-.53 9 9 0 0 0 .05-.727c.01-.282.014-.621.014-1.017a31.12 31.12 0 0 0-.014-1.016 9 9 0 0 0-.05-.727 7.946 7.946 0 0 0-.077-.53 2.187 2.187 0 0 0-.112-.437c-.225-.744-.633-1.303-1.213-1.68-.583-.376-1.274-.565-2.073-.565zm-8.078 0c-.818 0-1.508.19-2.073.565-.563.377-.97.936-1.213 1.68a3.193 3.193 0 0 0-.112.437 8.365 8.365 0 0 0-.078.53 9 9 0 0 0-.05.727c-.01.282-.013.621-.013 1.016a31.121 31.121 0 0 0 .014 1.017 9 9 0 0 0 .05.727 7.946 7.946 0 0 0 .077.53c.025.153.063.299.111.437.243.744.65 1.303 1.214 1.68.565.376 1.256.564 2.074.564.8 0 1.49-.188 2.073-.565.58-.376.988-.936 1.213-1.68.048-.138.086-.284.112-.437a8.365 8.365 0 0 0 .077-.53 9 9 0 0 0 .05-.727c.01-.282.014-.621.014-1.017a31.12 31.12 0 0 0-.014-1.016 9 9 0 0 0-.05-.727 7.946 7.946 0 0 0-.077-.53 2.187 2.187 0 0 0-.112-.437c-.225-.744-.633-1.303-1.213-1.68-.583-.376-1.274-.565-2.073-.565zM11.5 14a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z"/></svg>
-                    </a>
-                </div>
-
-                <div class="profile-img-large">
-                    <img src="imgs/center.jpeg" alt="Arsène Adjevi">
-                </div>
-            </section>
-
-            <!-- Publications Section -->
-            <section id="publications">
-                <h2>Publications</h2>
-                <p class="section-intro">
-                    You can check my <a href="https://www.researchgate.net/profile/Arsene-Adjevi-2" target="_blank">ResearchGate</a> 
-                    for more details about the publications.
-                </p>
-
-                <div class="publication no-image">
-                    <div class="pub-content">
-                        <h3>Explainable Reinforcement Learning for Glucose Monitoring Based on Shapley Value Analysis</h3>
-                        <!-- TODO: add the paper link (DOI) and full author list -->
-                        <p class="authors">
-                            <strong>A. Adjevi</strong>, et al.
-                        </p>
-                        <p class="venue">
-                            <em>Computer Methods and Programs in Biomedicine</em>, 2026
-                        </p>
-                    </div>
-                </div>
-
-                <div class="publication">
-                    <div class="pub-image">
-                        <img src="imgs/pubs/sports.jpg" alt="Smart Gloves IoMT">
-                    </div>
-                    <div class="pub-content">
-                        <h3>
-                            <a href="https://www.mdpi.com/1424-8220/24/20/6500" target="_blank">
-                                Utilizing IoMT-Based Smart Gloves for Continuous Vital Sign Monitoring to Safeguard Athlete Health and Optimize Training Protocols
-                            </a>
-                        </h3>
-                        <p class="authors">
-                            M.H.B. Ucar, <strong>A. Adjevi</strong>, F. Aktaş, S. Solak
-                        </p>
-                        <p class="venue">
-                            <em>Sensors</em>, 2024
-                        </p>
-                        <div class="pub-links">
-                            <a href="https://www.mdpi.com/1424-8220/24/20/6500" class="pub-link">paper</a>
-                            <a href="javascript:void(0)" class="pub-link" onclick="toggleBib('gloves')">bibtex</a>
-                        </div>
-                        <pre id="gloves-bib" class="bibtex" style="display: none;">
-@article{ucar2024utilizing,
+                <h3 class="year">2024</h3>
+                <article class="pub">
+                    <p class="pub-title">
+                        <a href="https://www.mdpi.com/1424-8220/24/20/6500">Utilizing IoMT-Based Smart Gloves for Continuous Vital Sign Monitoring to Safeguard Athlete Health and Optimize Training Protocols</a>
+                    </p>
+                    <p class="pub-authors">M.H.B. Ucar, <strong>A. Adjevi</strong>, F. Aktaş, S. Solak</p>
+                    <p class="pub-venue"><em>Sensors</em> 24(20), 6500 <span class="q" title="Journal Citation Reports quartile">Q2</span></p>
+                    <details class="bib">
+                        <summary>BibTeX</summary>
+<pre>@article{ucar2024utilizing,
   title={Utilizing IoMT-Based Smart Gloves for Continuous Vital Sign Monitoring to Safeguard Athlete Health and Optimize Training Protocols},
   author={Ucar, Mustafa Hikmet Bilgehan and Adjevi, Ars{\`e}ne and Akta{\c{s}}, Faruk and Solak, Serdar},
   journal={Sensors},
@@ -134,184 +157,120 @@
   publisher={MDPI},
   doi={10.3390/s24206500}
 }</pre>
-                    </div>
-                </div>
+                    </details>
+                </article>
 
-                <div class="publication">
-                    <div class="pub-image">
-                        <img src="imgs/pubs/crypto.jpg" alt="Data Hiding Steganography">
-                    </div>
-                    <div class="pub-content">
-                        <h3>
-                            <a href="https://www.researchgate.net/publication/382290724_Robust_data_hiding_method_based_on_frequency_coefficient_variance_in_repetitive_compression" target="_blank">
-                                Robust Data Hiding Method Based on Frequency Coefficient Variance in Repetitive Compression
-                            </a>
-                        </h3>
-                        <p class="authors">
-                            S. Solak, A.M. Abdirashid, <strong>A. Adjevi</strong>, A.K. Sahu
-                        </p>
-                        <p class="venue">
-                            <em>Expert Systems with Applications</em>, 2024
-                        </p>
-                        <div class="pub-links">
-                            <a href="https://www.researchgate.net/publication/382290724_Robust_data_hiding_method_based_on_frequency_coefficient_variance_in_repetitive_compression" class="pub-link">paper</a>
-                            <a href="javascript:void(0)" class="pub-link" onclick="toggleBib('hiding')">bibtex</a>
-                        </div>
-                        <pre id="hiding-bib" class="bibtex" style="display: none;">
-@article{solak2024robust,
+                <article class="pub">
+                    <p class="pub-title">
+                        <a href="https://www.researchgate.net/publication/382290724_Robust_data_hiding_method_based_on_frequency_coefficient_variance_in_repetitive_compression">Robust Data Hiding Method Based on Frequency Coefficient Variance in Repetitive Compression</a>
+                    </p>
+                    <p class="pub-authors">S. Solak, A.M. Abdirashid, <strong>A. Adjevi</strong>, A.K. Sahu</p>
+                    <p class="pub-venue"><em>Expert Systems with Applications</em> <span class="q" title="Journal Citation Reports quartile">Q1</span></p>
+                    <details class="bib">
+                        <summary>BibTeX</summary>
+<pre>@article{solak2024robust,
   title={Robust data hiding method based on frequency coefficient variance in repetitive compression},
   author={Solak, Serdar and Abdirashid, Abdiwahab Mohamed and Adjevi, Ars{\`e}ne and Sahu, Aditya Kumar},
   journal={Expert Systems with Applications},
   year={2024},
   publisher={Elsevier}
 }</pre>
-                    </div>
-                </div>
+                    </details>
+                </article>
+            </div>
+        </section>
 
-                <div class="publication">
-                    <div class="pub-image">
-                        <img src="imgs/pubs/kk.jpg" alt="Blood Glucose Prediction">
-                    </div>
-                    <div class="pub-content">
-                        <h3>
-                            <a href="https://www.researchgate.net/publication/394809286_Comparative_Evaluation_of_Machine_Learning_and_Deep_Learning_Models_for_Blood_Glucose_Prediction_on_the_OhioT1DM_Dataset" target="_blank">
-                                Comparative Evaluation of Machine Learning and Deep Learning Models for Blood Glucose Prediction on the OhioT1DM Dataset
-                            </a>
-                        </h3>
-                        <p class="authors">
-                            <strong>A. Adjevi</strong>, D.O. Jaccowang, R.N. Adeleye, D.A. Opeyemi, S. Uzun, M.Z. Yıldız, A. Lazım, R.P. Mwita
-                        </p>
-                        <p class="venue">
-                            <em>Preprint</em>, 2025
-                        </p>
-                        <div class="pub-links">
-                            <a href="https://www.researchgate.net/publication/394809286_Comparative_Evaluation_of_Machine_Learning_and_Deep_Learning_Models_for_Blood_Glucose_Prediction_on_the_OhioT1DM_Dataset" class="pub-link">paper</a>
-                            <a href="javascript:void(0)" class="pub-link" onclick="toggleBib('glucose')">bibtex</a>
-                        </div>
-                        <pre id="glucose-bib" class="bibtex" style="display: none;">
-@article{adjevi2025comparative,
-  title={Comparative Evaluation of Machine Learning and Deep Learning Models for Blood Glucose Prediction on the OhioT1DM Dataset},
-  author={Adjevi, Ars{\`e}ne and Jaccowang, Donaldo Omondi and Adeleye, Raheem Nasirudeen and Opeyemi, Diyaolu Abdulmalik and Uzun, S{\"u}leyman and Y{\i}ld{\i}z, Mustafa Zahid and Laz{\i}m, Ali and Mwita, Rhobi Peter},
-  year={2025}
-}</pre>
-                    </div>
-                </div>
-
-            </section>
-
-            <!-- Experience Section -->
-            <section id="experience">
-                <h2>Experience</h2>
-
-                <div class="experience-item">
-                    <div class="exp-header">
-                        <div>
-                            <h3>R&D Engineer – Embedded Medical Systems</h3>
-                            <p class="company">WORK3 Technology (MedixBot Ltd.)</p>
-                        </div>
-                        <p class="period">2021 – Present</p>
-                    </div>
-                    <ul>
-                        <li>Development of intelligent embedded medical devices for continuous glucose monitoring.</li>
-                        <li>Integration of ML models into resource-constrained, real-time embedded systems.</li>
-                        <li>Optimization on ARM-based multi-core architectures with safety and reliability constraints.</li>
-                    </ul>
-                </div>
-
-                <div class="experience-item">
-                    <div class="exp-header">
-                        <div>
-                            <h3>Machine Learning Engineer</h3>
-                            <p class="company">GoTogetherAI</p>
-                        </div>
-                        <p class="period">2024 – 2025</p>
-                    </div>
-                    <ul>
-                        <li>Architected and developed the first version of the TogetherAI API codebase in Python.</li>
-                        <li>Refactored the API using Go for improved performance and maintainability.</li>
-                    </ul>
-                </div>
-            </section>
-
-            <!-- Blog Section -->
-            <section id="blog">
-                <h2>Blog</h2>
-                <p class="section-intro">
-                    Notes on quantum computing, quantum-inspired algorithms, and where they meet machine learning.
+        <section id="blog" class="row">
+            <h2>Blog</h2>
+            <div>
+                <p class="prose">
+                    Essays on quantum computing, quantum-inspired algorithms, and where they meet machine learning.
                 </p>
                 <div id="latest-posts" class="post-list" data-limit="3">
                     <noscript><p><a href="blog/">Read the blog</a></p></noscript>
                 </div>
-                <p class="see-all"><a href="blog/">All posts &rarr;</a></p>
-            </section>
+                <p class="more"><a href="blog/">All posts</a></p>
+            </div>
+        </section>
 
-            <!-- Education Section -->
-            <section id="education">
-                <h2>Education</h2>
+        <section id="experience" class="row">
+            <h2>Experience</h2>
+            <ol class="timeline">
+                <li>
+                    <span class="when">2021 – now</span>
+                    <div>
+                        <h3>R&amp;D Engineer, Embedded Medical Systems</h3>
+                        <p class="where">WORK3 Technology (MedixBot Ltd.)</p>
+                        <p>Embedded devices for continuous glucose monitoring: ML models on ARM multi-core, real-time hardware with safety and reliability constraints.</p>
+                    </div>
+                </li>
+                <li>
+                    <span class="when">2024 – 2025</span>
+                    <div>
+                        <h3>Machine Learning Engineer</h3>
+                        <p class="where">GoTogetherAI</p>
+                        <p>Designed and built the first version of the API in Python, then rewrote it in Go for speed and maintainability.</p>
+                    </div>
+                </li>
+            </ol>
+        </section>
 
-                <div class="education-item">
-                    <div class="edu-header">
-                        <div>
-                            <h3>Erasmus Mundus Joint Master – Biomedical Engineering (EMMBIOME)</h3>
-                            <p class="institution">U-Kragujevac (Serbia), U-Patras (Greece)-UMF (Romania)</p>
-                            <p class="focus">Edge AI, Intelligent Medical Devices, Embedded Systems</p>
-                        </div>
-                        <p class="period">2024 – 2026</p>
+        <section id="education" class="row">
+            <h2>Education</h2>
+            <ol class="timeline">
+                <li>
+                    <span class="when"><!-- TODO: start year -->– now</span>
+                    <div>
+                        <h3>PhD <!-- TODO: field, e.g. "in Computer Engineering" --></h3>
+                        <p class="where"><!-- TODO: university, country --></p>
+                        <p>Quantum-inspired evolutionary algorithms, scheduling and routing, home health care.</p>
                     </div>
-                </div>
+                </li>
+                <li>
+                    <span class="when">2024 – 2026</span>
+                    <div>
+                        <h3>Erasmus Mundus Joint Master in Biomedical Engineering (EMMBIOME)</h3>
+                        <p class="where">University of Kragujevac (Serbia), University of Patras (Greece), UMF (Romania)</p>
+                        <p>Edge AI, intelligent medical devices, embedded systems.</p>
+                    </div>
+                </li>
+                <li>
+                    <span class="when">2023 – 2025</span>
+                    <div>
+                        <h3>MSc in Information Systems Engineering</h3>
+                        <p class="where">Kocaeli University, Türkiye</p>
+                        <p>Reinforcement learning, high-performance computing, game theory.</p>
+                    </div>
+                </li>
+                <li>
+                    <span class="when">2019 – 2023</span>
+                    <div>
+                        <h3>BSc in Information Systems Engineering</h3>
+                        <p class="where">Sakarya University, Türkiye</p>
+                    </div>
+                </li>
+            </ol>
+        </section>
 
-                <div class="education-item">
-                    <div class="edu-header">
-                        <div>
-                            <h3>M.Sc. Information Systems Engineering</h3>
-                            <p class="institution">Kocaeli University, Turkey</p>
-                            <p class="focus">Reinforcement Learning, High Performance Computing, Game Theory</p>
-                        </div>
-                        <p class="period">2023 – 2025</p>
-                    </div>
-                </div>
+        <section id="skills" class="row">
+            <h2>Skills</h2>
+            <dl class="facts">
+                <dt>Languages</dt>
+                <dd>Python, C/C++, CUDA, ARM assembly, Go</dd>
+                <dt>Tools</dt>
+                <dd>PyTorch, NumPy, SciPy, JAX, Gymnasium, IBM ILOG CPLEX, pybind11, Linux, Git</dd>
+                <dt>Honours</dt>
+                <dd>Erasmus Mundus scholar (2024–2026), Türkiye Scholarships Excellence Award, top 3 student at Sakarya University</dd>
+            </dl>
+        </section>
+    </main>
 
-                <div class="education-item">
-                    <div class="edu-header">
-                        <div>
-                            <h3>B.Sc. Information Systems Engineering</h3>
-                            <p class="institution">Sakarya University, Turkey</p>
-                        </div>
-                        <p class="period">2019 – 2023</p>
-                    </div>
-                </div>
-            </section>
+    <footer class="site-footer">
+        <div class="wrap">
+            <p>Arsène Adjevi, 2026. <a href="blog/">Blog</a>, <a href="resume.pdf">CV</a>, <a href="https://github.com/cybdry">GitHub</a>.</p>
+        </div>
+    </footer>
 
-            <!-- Skills Section -->
-            <section id="skills">
-                <h2>Skills & Expertise</h2>
-                
-                <div class="skills-grid">
-                    <div class="skill-category">
-                        <h3>Programming Languages</h3>
-                        <p>Python, C/C++, CUDA, ARM Assembly, Golang</p>
-                    </div>
-                    <div class="skill-category">
-                        <h3>Frameworks & Tools</h3>
-                        <p>PyTorch, NumPy, JAX, Gymnasium, Linux, Git</p>
-                    </div>
-                    <div class="skill-category">
-                        <h3>Research Interests</h3>
-                        <p>Deep Reinforcement Learning, High Performance Computing, Explainable AI for safety-critical systems, Quantum Computing, Quantum-inspired Algorithms</p>
-                    </div>
-                    <div class="skill-category">
-                        <h3>Honors & Awards</h3>
-                        <p>Erasmus Mundus Scholar (2024–2026), Türkiye Scholarships Excellence Award, Top 3 Student at Sakarya University</p>
-                    </div>
-                </div>
-            </section>
-        </main>
-
-        <!-- Footer -->
-        <footer>
-            <a href="https://corentinlger.github.io/">Website Credit</a>
-        </footer>
-    </div>
     <script src="script.js"></script>
     <script src="blog/blog.js"></script>
 </body>

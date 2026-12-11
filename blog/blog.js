@@ -22,7 +22,7 @@
     const tags = (p.tags || []).map((t) => `<span class="tag">${esc(t)}</span>`).join("");
     return `
       <article class="post-card">
-        <p class="post-meta">${fmtDate(p.date)}${p.readingTime ? " · " + esc(p.readingTime) : ""}</p>
+        <p class="post-meta">${fmtDate(p.date)}${p.readingTime ? ", " + esc(p.readingTime) : ""}</p>
         <h3><a href="${postUrl(p.slug)}">${esc(p.title)}</a></h3>
         <p class="post-summary">${esc(p.summary || "")}</p>
         <div class="post-tags">${tags}</div>
@@ -34,7 +34,7 @@
     try {
       let posts = await loadPosts();
       if (limit) posts = posts.slice(0, limit);
-      el.innerHTML = posts.length ? posts.map(card).join("") : "<p>No posts yet.</p>";
+      el.innerHTML = posts.length ? posts.map(card).join("") : "<p>No posts yet. Add one to blog/posts.json.</p>";
     } catch (e) {
       el.innerHTML = `<p><a href="${BASE.href}">Read the blog</a></p>`;
       console.error(e);
@@ -52,19 +52,19 @@
       if (!res.ok) throw new Error("Post not found");
       const md = await res.text();
 
-      document.title = p.title + " · Arsène Adjevi";
+      document.title = p.title + ", Arsène Adjevi";
       const tags = (p.tags || []).map((t) => `<span class="tag">${esc(t)}</span>`).join("");
       const newer = posts[i - 1], older = posts[i + 1];
       el.innerHTML = `
         <header class="post-header">
-          <p class="post-meta">${fmtDate(p.date)}${p.readingTime ? " · " + esc(p.readingTime) : ""}</p>
+          <p class="post-meta">${fmtDate(p.date)}${p.readingTime ? ", " + esc(p.readingTime) : ""}</p>
           <h1>${esc(p.title)}</h1>
           <div class="post-tags">${tags}</div>
         </header>
         <div class="post-body">${renderMarkdown(md)}</div>
         <nav class="post-nav">
-          <span>${older ? `<a href="${postUrl(older.slug)}">&larr; ${esc(older.title)}</a>` : ""}</span>
-          <span>${newer ? `<a href="${postUrl(newer.slug)}">${esc(newer.title)} &rarr;</a>` : ""}</span>
+          <span>${older ? `Older: <a href="${postUrl(older.slug)}">${esc(older.title)}</a>` : ""}</span>
+          <span>${newer ? `Newer: <a href="${postUrl(newer.slug)}">${esc(newer.title)}</a>` : ""}</span>
         </nav>`;
 
       if (window.renderMathInElement) {
@@ -77,7 +77,7 @@
         });
       }
     } catch (e) {
-      el.innerHTML = `<h1>Post not found</h1><p><a href="${BASE.href}">Back to all posts</a></p>`;
+      el.innerHTML = `<h1>Post not found</h1><p>This link may be out of date. <a href="${BASE.href}">See all posts</a>.</p>`;
       console.error(e);
     }
   }
