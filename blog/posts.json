@@ -1,0 +1,26 @@
+[
+  {
+    "slug": "what-makes-an-algorithm-quantum-inspired",
+    "title": "What makes an algorithm \"quantum-inspired\"?",
+    "date": "2026-12-10",
+    "readingTime": "7 min read",
+    "summary": "The label covers three very different ideas: dequantized linear algebra, tensor networks, and physics-based optimisers. Here is how I tell them apart.",
+    "tags": [
+      "quantum-inspired",
+      "algorithms",
+      "overview"
+    ]
+  },
+  {
+    "slug": "simulated-bifurcation-maxcut-numpy",
+    "title": "Solving Max-Cut with simulated bifurcation in 30 lines of NumPy",
+    "date": "2026-12-11",
+    "readingTime": "6 min read",
+    "summary": "A hands-on look at a quantum-inspired Ising solver: where it comes from, how the update rule works, and a runnable implementation.",
+    "tags": [
+      "quantum-inspired",
+      "optimization",
+      "code"
+    ]
+  }
+]
